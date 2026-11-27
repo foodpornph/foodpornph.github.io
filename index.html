@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Porn – Rice Bowls</title>
+<meta name="description" content="Sulit and quality meals for events, crew meals, office meals and party packs. Prices start at ₱85. La Huerta, Parañaque City.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, hungry, friendly karinderya-meets-catering; confident, never shouty.
+   IDEA: a printed takeout menu board taped to the counter, the bowls are the stars.
+   PICTURE: their own logo on a glowing orange plate, ringed by real bowls from their photos.
+   COLOUR and TYPE: orange #F39C12 lead, chocolate brown #3B1F12 support, cream ground; Lilita One (like their logo) + Nunito.
+   LAYOUT: nav, hero (words + plate), menu grid, food packs band, why + offers, reviews, contact, footer. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFF6E8,#1E120B);--card:light-dark(#FFFFFF,#2A1A10);--ink:light-dark(#2B160B,#FBEBD6);
+  --muted:light-dark(#6B4A36,#D9BFA6);--brown:#3B1F12;--orange:#F39C12;--orange2:light-dark(#E07B00,#FFB443);
+  --line:light-dark(#F0DCC2,#43301F);--cream:light-dark(#FFE9C7,#3A2616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--orange2);outline-offset:3px}
+.btn.main{background:var(--orange);color:#2B160B}
+.btn.ghost{border-color:currentColor}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Lilita One";font-size:22px}
+nav .brand img{width:42px;height:42px;border-radius:50%}
+nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-weight:700}
+nav .links a{text-decoration:none;padding:6px 0}
+nav .links a:hover{color:var(--orange2)}
+@media(max-width:700px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 40%,#FFC15A 0,#F39C12 38%,#C96A00 100%);color:#2B160B}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,72px);color:#2B160B}
+.hero p.lead{font-size:clamp(17px,1.8vw,20px);max-width:34em;margin:18px 0 24px;font-weight:600}
+.price{display:inline-block;background:#3B1F12;color:#FFE3B0;font-family:"Lilita One";font-size:clamp(22px,2.6vw,30px);padding:8px 20px;border-radius:14px;transform:rotate(-2deg);margin-bottom:22px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.main{background:#3B1F12;color:#FFF3DF}
+.hero .btn.ghost{color:#2B160B}
+.plate{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.plate .logo{position:absolute;inset:14%;border-radius:50%;box-shadow:0 30px 60px rgba(59,31,18,.45),0 0 0 10px rgba(255,246,232,.55)}
+.plate .logo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.plate .bowl{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 14px 28px rgba(59,31,18,.4);border:5px solid #FFF6E8}
+.plate .bowl img{width:100%;height:100%;object-fit:cover}
+.b1{top:-2%;left:-2%}.b2{bottom:-2%;right:-3%}.b3{bottom:4%;left:-4%;width:24%!important}
+@media (prefers-reduced-motion:no-preference){.plate .logo{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.plate{max-width:380px}}
+
+/* menu */
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head p{margin:8px 0 0;color:var(--muted);max-width:36em}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:inherit;font-weight:800;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#FFE3B0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:18px}
+.dish{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 22px rgba(59,31,18,.08);transition:transform .2s}
+.dish:hover{transform:translateY(-4px)}
+.dish img{width:100%;aspect-ratio:1;object-fit:cover}
+.dish div{padding:14px 16px 18px}
+.dish h3{font-size:22px}
+.dish span{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--cream);color:var(--orange2)}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+
+/* packs */
+.packs{background:var(--brown);color:#FBEBD6}
+.packs .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.packs h2{color:#FFC15A}
+.packs .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.packs .duo img{border-radius:20px;aspect-ratio:1;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.packs .duo img:last-child{transform:translateY(28px)}
+.callout{margin-top:22px;padding:16px 18px;border-radius:16px;background:rgba(255,193,90,.14);border:1px solid rgba(255,193,90,.4);font-weight:700}
+@media(max-width:760px){.packs .wrap{grid-template-columns:1fr}.packs .duo img:last-child{transform:none}}
+
+/* kapawis */
+.kapawis{background:#120806;color:#F7E6D6;position:relative;overflow:hidden}
+.kapawis::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(60% 60% at 50% 100%,rgba(230,57,30,.45),transparent 70%);pointer-events:none}
+.kapawis .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.kapawis .tag{display:inline-block;font-weight:800;font-size:14px;color:#FFB443;border:1px solid rgba(255,180,67,.5);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.kapawis h2{font-size:clamp(40px,6vw,64px);color:#FF4A2B;letter-spacing:.5px}
+.kapawis h2 small{display:block;font-size:.5em;color:#F7E6D6;margin-top:6px}
+.kapawis p{color:#E9CFB8;max-width:34em}
+.kapawis .hero-jar{border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.6);aspect-ratio:4/5;object-fit:cover;width:100%}
+.kapawis .pairs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px;padding:0;list-style:none}
+.kapawis .pairs li{background:rgba(255,74,43,.14);border:1px solid rgba(255,74,43,.45);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px}
+.kapawis .btn.main{background:#FF4A2B;color:#fff}
+.kapawis .more{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.kapawis .more img{border-radius:20px;width:100%;height:100%;max-height:340px;object-fit:cover}
+@media(max-width:760px){.kapawis .wrap,.kapawis .more{grid-template-columns:1fr}}
+
+/* why + offer */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin-top:28px}
+.why article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.why h3{font-size:26px;color:var(--orange2);margin-bottom:10px}
+.why p{margin:0;color:var(--muted)}
+.offer{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.offer li{display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:999px;padding:10px 16px;font-weight:800}
+.offer svg{width:18px;height:18px;color:var(--orange2);flex:none}
+
+/* reviews + contact */
+.reviews{background:var(--cream);text-align:center}
+.reviews p{max-width:38em;margin:14px auto 24px;color:var(--muted)}
+.stars{font-size:30px;letter-spacing:4px;color:var(--orange2);margin-bottom:8px}
+.contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row svg{width:26px;height:26px;color:var(--orange2);flex:none;margin-top:2px}
+.row b{display:block}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+.sample{font-size:13px;color:var(--muted);margin-top:12px}
+footer{background:var(--brown);color:#E9CFB2;text-align:center;padding:28px 16px;font-size:14px}
+footer b{font-family:"Lilita One";font-weight:400;font-size:20px;color:#FFC15A;display:block}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-msg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.5 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2Zm1 12.4-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/logo.jpg" alt="">Food Porn</a>
+    <div class="links">
+      <a href="#menu">Menu</a><a href="#packs">Food packs</a><a href="#kapawis">Kapawis</a><a href="#why">Why us</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn main" href="https://m.me/" target="_blank" rel="noopener"><svg><use href="#i-msg"/></svg>Order now</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="price">Prices start at ₱85!</div>
+      <h1>Sulit &amp; quality meals for your next event</h1>
+      <p class="lead">Crew meals, breakfast, lunch and dinner, meeting meals, food packs and party orders. Affordable, pero hindi namin tinitipid sa quality at lasa. Every meal is freshly prepared and packed with care.</p>
+      <div class="ctas">
+        <a class="btn main" href="https://m.me/" target="_blank" rel="noopener"><svg><use href="#i-msg"/></svg>Message us to order</a>
+        <a class="btn ghost" href="#menu">See the menu</a>
+      </div>
+    </div>
+    <div class="plate" aria-hidden="true">
+      <div class="bowl b1"><img src="images/chicken-sisig.jpg" alt=""></div>
+      <div class="logo"><img src="images/logo.jpg" alt=""></div>
+      <div class="bowl b2"><img src="images/tocilog.jpg" alt=""></div>
+      <div class="bowl b3"><img src="images/shanghaisilog.jpg" alt=""></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="menu-h">Our menu</h2>
+        <p>Best-selling Silog Meals, paired with our Signature Egg Rice. Simple, filling and satisfying.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter menu">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="silog" aria-pressed="false">Silog</button>
+        <button type="button" data-f="cheesy" aria-pressed="false">Cheesy</button>
+        <button type="button" data-f="ulam" aria-pressed="false">Rice bowls</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Prices start at ₱85. Message us on Facebook for the full price list and today's lutong-bahay ulam.</p>
+  </div>
+</section>
+
+<section class="packs band" id="packs" aria-labelledby="packs-h">
+  <div class="wrap">
+    <div>
+      <h2 id="packs-h">Food packs, crew meals &amp; bulk orders</h2>
+      <p>Perfect for offices, crews, meetings, parties and events. Customized packed meals so you can serve guests, crew, employees or attendees with confidence.</p>
+      <div class="callout">Bulk orders need at least 1-day advance reservation, para sigurado ang availability at bagong luto ang meals.</div>
+      <p style="margin-top:22px"><a class="btn main" href="https://m.me/" target="_blank" rel="noopener"><svg><use href="#i-msg"/></svg>Reserve a bulk order</a></p>
+    </div>
+    <div class="duo">
+      <img src="images/pack-shanghai.jpg" alt="Shanghai Silog food packs">
+      <img src="images/pack-hungarian.jpg" alt="Hungarian Silog food packs">
+    </div>
+  </div>
+</section>
+
+<section class="kapawis band" id="kapawis" aria-labelledby="kap-h">
+  <div class="wrap">
+    <div>
+      <span class="tag">Also from Food Porn</span>
+      <h2 id="kap-h">KAPAWIS<small>Special Homemade Chili Garlic Oil</small></h2>
+      <p>Ang anghang na papawisan ka! Made with 100% natural ingredients, packed with garlic and chili, and homemade in small batches.</p>
+      <ul class="pairs" aria-label="Sarap with">
+        <li>Silog meals</li><li>Pancit &amp; noodles</li><li>Dumplings</li><li>Ulam at kanin</li><li>Sawsawan</li>
+      </ul>
+      <p style="margin-bottom:22px"><b style="color:#FFB443">Add a jar to your Food Porn order</b>, or order it on its own. Message us for available sizes and prices.</p>
+      <a class="btn main" href="https://m.me/" target="_blank" rel="noopener"><svg><use href="#i-msg"/></svg>Order Kapawis</a>
+    </div>
+    <img class="hero-jar" src="images/kapawis-jars.jpg" alt="Jars of Kapawis Special Homemade Chili Garlic Oil">
+    <div class="more">
+      <img src="images/kapawis-ulam.jpg" alt="Kapawis chili garlic oil jars beside a plate of ulam" loading="lazy">
+      <img src="images/kapawis-lineup.jpg" alt="Kapawis chili garlic oil in different jar sizes" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <h2 id="why-h">Why Food Porn?</h2>
+    <div class="why">
+      <article>
+        <h3>100% fresh meat &amp; ingredients</h3>
+        <p>We don't use frozen meat. Fresh meat and ingredients mean better quality, better texture and better-tasting dishes. Iwas sa mataba, maamoy at matabang karne.</p>
+      </article>
+      <article>
+        <h3>Signature Egg Rice</h3>
+        <p>Our best-selling Silog Meals are perfectly paired with our Signature Egg Rice. Simple, filling, and satisfying.</p>
+      </article>
+      <article>
+        <h3>More options, more to love</h3>
+        <p>From your favorite Silog Meals to classic lutong-bahay ulam, there's always something for everyone.</p>
+      </article>
+    </div>
+    <ul class="offer" aria-label="We offer">
+      <li><svg><use href="#i-check"/></svg>Customized packed meals</li>
+      <li><svg><use href="#i-check"/></svg>Crew meals &amp; food packs</li>
+      <li><svg><use href="#i-check"/></svg>Breakfast · Lunch · Dinner</li>
+      <li><svg><use href="#i-check"/></svg>Meeting &amp; office meals</li>
+      <li><svg><use href="#i-check"/></svg>Party food packs</li>
+      <li><svg><use href="#i-check"/></svg>Bulk &amp; group orders</li>
+      <li><svg><use href="#i-check"/></svg>Customized orders for events</li>
+    </ul>
+  </div>
+</section>
+
+<section class="reviews band" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <h2 id="rev-h">Don't just take our word for it</h2>
+    <p>See why our customers choose Food Porn for their meals and events. Read real reviews from our customers on our Facebook page.</p>
+    <a class="btn main" href="https://www.facebook.com/" target="_blank" rel="noopener">See our reviews on Facebook</a>
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div>
+      <h2 id="contact-h">Order na!</h2>
+      <p style="color:var(--muted);max-width:30em">For orders and inquiries, send us a message on Facebook. Bulk orders: message us at least 1 day ahead.</p>
+      <p><a class="btn main" href="https://m.me/" target="_blank" rel="noopener"><svg><use href="#i-msg"/></svg>Message us on Messenger</a></p>
+      <p class="sample">Sample links for now: the Messenger and Facebook buttons will point to the Food Porn page once the link is added.</p>
+    </div>
+    <div class="card">
+      <div class="row"><svg><use href="#i-pin"/></svg><div><b>La Huerta, Parañaque City</b><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Huerta+Para%C3%B1aque+City" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+      <div class="row"><svg><use href="#i-msg"/></svg><div><b>Facebook / Messenger</b>Food Porn</div></div>
+      <div class="row"><svg><use href="#i-clock"/></svg><div><b>Bulk orders</b>At least 1-day advance reservation</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>Food Porn</b>
+  Rice bowls · Good vibes · Great food · Kapawis Chili Garlic Oil<br>
+  Quality food, fresh ingredients, and meals made with love. · La Huerta, Parañaque City
+</footer>
+
+<script>
+{
+  const dishes = [
+    ["Chicken Sisig","chicken-sisig","ulam"],
+    ["Lechon Kawali","lechon-kawali","ulam"],
+    ["Porkchop Silog","porkchop-silog","silog"],
+    ["Pork Tapsilog","pork-tapsilog","silog"],
+    ["Hungarian Silog","hungarian-silog","silog"],
+    ["Tocilog","tocilog","silog"],
+    ["Shanghaisilog","shanghaisilog","silog"],
+    ["Cheesy Bacsilog","cheesy-bacsilog","cheesy"],
+    ["Cheesy Tocilog","cheesy-tocilog","cheesy"],
+    ["Cheesy Hungarian","cheesy-hungarian","cheesy"]
+  ];
+  const label = {silog:"Silog meal", cheesy:"Cheesy silog", ulam:"Rice bowl"};
+  const grid = document.getElementById("grid");
+  const render = f => {
+    grid.innerHTML = dishes.filter(d => f === "all" || d[2] === f).map(d =>
+      `<article class="dish"><img src="images/${d[1]}.jpg" alt="${d[0]}" loading="lazy"><div><h3>${d[0]}</h3><span>${label[d[2]]}</span></div></article>`
+    ).join("");
+  };
+  render("all");
+  const btns = document.querySelectorAll(".filters button");
+  btns.forEach(b => b.addEventListener("click", () => {
+    btns.forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    render(b.dataset.f);
+  }));
+}
+</script>
+</body>
+</html>
